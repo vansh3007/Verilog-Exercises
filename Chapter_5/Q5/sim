@@ -1,0 +1,51 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001ef31f75e20 .scope module, "stimulus" "stimulus" 2 1;
+ .timescale 0 0;
+v000001ef32049440_0 .var "in1", 0 0;
+v000001ef320494e0_0 .var "in2", 0 0;
+RS_000001ef31f77038 .resolv tri, L_000001ef32046670, L_000001ef32046890;
+v000001ef32049580_0 .net8 "out", 0 0, RS_000001ef31f77038;  2 drivers, strength-aware
+v000001ef32049620_0 .var "sel", 0 0;
+S_000001ef31f75fb0 .scope module, "m1" "mux" 2 5, 3 10 0, S_000001ef31f75e20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "in1";
+    .port_info 1 /INPUT 1 "in2";
+    .port_info 2 /INPUT 1 "sel";
+    .port_info 3 /OUTPUT 1 "out";
+L_000001ef32046670/d .functor BUFIF0 1, v000001ef32049440_0, v000001ef32049620_0, C4<0>, C4<0>;
+L_000001ef32046670 .delay 1 (2,4,6) L_000001ef32046670/d;
+L_000001ef32046890/d .functor BUFIF1 1, v000001ef320494e0_0, v000001ef32049620_0, C4<0>, C4<0>;
+L_000001ef32046890 .delay 1 (2,4,6) L_000001ef32046890/d;
+v000001ef32046010_0 .net "in1", 0 0, v000001ef32049440_0;  1 drivers
+v000001ef3204bf40_0 .net "in2", 0 0, v000001ef320494e0_0;  1 drivers
+v000001ef32049300_0 .net8 "out", 0 0, RS_000001ef31f77038;  alias, 2 drivers, strength-aware
+v000001ef320493a0_0 .net "sel", 0 0, v000001ef32049620_0;  1 drivers
+    .scope S_000001ef31f75e20;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ef32049440_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ef320494e0_0, 0, 1;
+    %vpi_call 2 9 "$monitor", "time=%0t in1=%b  in2=%b  select=%b  and out=%b", $time, v000001ef32049440_0, v000001ef320494e0_0, v000001ef32049620_0, v000001ef32049580_0 {0 0 0};
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001ef32049620_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001ef32049620_0, 0, 1;
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "testbench.v";
+    "design.v";
